@@ -104,7 +104,7 @@ echo "Terraform state bucket is secured."
 # ----- TERRAFORM PREPARATION ----- #
 
 echo "[3/7] Formatting Terraform files..."
-terraform -chdir="$TERRAFORM_DIR" fmt -recursive
+terraform -chdir="$TERRAFORM_DIR" fmt -check -recursive
 
 echo "[4/7] Initializing Terraform with S3 remote state..."
 
@@ -123,6 +123,8 @@ terraform -chdir="$TERRAFORM_DIR" validate
 echo "[6/7] Generating infrastructure plan..."
 
 terraform -chdir="$TERRAFORM_DIR" plan \
+    -input=false \
+    -var="aws_region=$AWS_REGION" \
     "${TF_AUTH_ARGS[@]}" \
     -out=tfplan
 
