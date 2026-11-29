@@ -4,7 +4,7 @@ name: StartTech Infrastructure Deployment
 on:
   push:
     branches:
-      - feature/ci-cd
+      - main
     paths:
       - "terraform/**"
       - "scripts/deploy-infrastructure.sh"
