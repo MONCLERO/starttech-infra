@@ -74,5 +74,12 @@ jobs:
       - name: Deploy infrastructure and install AWS Load Balancer Controller
         env:
           AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+          # Enable CloudFront CDN
+          TF_VAR_enable_cdn: "true"
+
+          # Existing backend ALB DNS name
+          TF_VAR_backend_origin_domain_name: "k8s-starttec-backendi-7eac4760cd-180666450.us-east-1.elb.amazonaws.com"
+
         run: |
           bash scripts/deploy-infrastructure.sh
